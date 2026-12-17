@@ -90,22 +90,20 @@ function Hero() {
             </button>
           </div>
 
-          <div className="hero-stats">
-            <HeroStatistic
-              value="25K+"
-              label="Students"
+          <ul className="hero-capabilities" aria-label="What you can try">
+            <HeroCapability
+              title="Résumé analysis"
+              description="See which skills the app finds in your résumé."
             />
-
-            <HeroStatistic
-              value="500+"
-              label="Companies"
+            <HeroCapability
+              title="ATS scoring"
+              description="Get a score based on your résumé’s content and structure."
             />
-
-            <HeroStatistic
-              value="98%"
-              label="Accuracy"
+            <HeroCapability
+              title="Skill-gap recommendations"
+              description="Compare your skills with a target role and see what to learn next."
             />
-          </div>
+          </ul>
         </motion.div>
 
 
@@ -142,7 +140,7 @@ function Hero() {
               <div className="dashboard-header">
                 <div>
                   <span className="dashboard-label">
-                    Resume overview
+                    Example résumé analysis
                   </span>
 
                   <h2>
@@ -237,15 +235,12 @@ function Hero() {
 }
 
 
-function HeroStatistic({
-  value,
-  label
-}) {
+function HeroCapability({ title, description }) {
   return (
-    <div className="hero-stat-item">
-      <h2>{value}</h2>
-      <span>{label}</span>
-    </div>
+    <li className="hero-capability">
+      <strong>{title}</strong>
+      <span>{description}</span>
+    </li>
   );
 }
 

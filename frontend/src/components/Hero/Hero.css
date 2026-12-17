@@ -258,20 +258,23 @@
 
 
 /* =========================================================
-   HERO STATISTICS
+   HERO CAPABILITIES
 ========================================================= */
 
-.hero-stats {
+.hero-capabilities {
   display: flex;
   flex-wrap: wrap;
 
   gap: 14px;
 
-  margin-top: 40px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.hero-stat-item {
-  min-width: 122px;
+.hero-capability {
+  flex: 1 1 145px;
+  min-width: 0;
 
   padding: 13px 17px;
 
@@ -287,17 +290,18 @@
     var(--shadow-sm);
 }
 
-.hero-stat-item h2 {
+.hero-capability strong {
+  display: block;
   margin: 0;
 
   color:
     var(--text-primary);
 
-  font-size: 1.5rem;
+  font-size: 1rem;
   font-weight: 760;
 }
 
-.hero-stat-item span {
+.hero-capability span {
   display: block;
 
   margin-top: 4px;
@@ -668,7 +672,7 @@
     );
 }
 
-.dark .hero-stat-item {
+.dark .hero-capability {
   border-color:
     var(--border);
 
@@ -708,7 +712,7 @@
     margin-top: 24px;
   }
 
-  .hero-stats {
+  .hero-capabilities {
     margin-top: 28px;
   }
 
@@ -789,7 +793,7 @@
   }
 
   .hero-buttons,
-  .hero-stats {
+  .hero-capabilities {
     justify-content: center;
   }
 
@@ -820,7 +824,7 @@
     line-height: 1.65;
   }
 
-  .hero-stats {
+  .hero-capabilities {
     display: grid;
 
     grid-template-columns:
@@ -831,17 +835,17 @@
     gap: 9px;
   }
 
-  .hero-stat-item {
+  .hero-capability {
     min-width: 0;
 
     padding: 12px 7px;
   }
 
-  .hero-stat-item h2 {
-    font-size: 1.3rem;
+  .hero-capability strong {
+    font-size: 0.88rem;
   }
 
-  .hero-stat-item span {
+  .hero-capability span {
     font-size: 0.72rem;
   }
 
@@ -877,11 +881,11 @@
 
 
 @media (max-width: 420px) {
-  .hero-stats {
+  .hero-capabilities {
     grid-template-columns: 1fr;
   }
 
-  .hero-stat-item {
+  .hero-capability {
     text-align: center;
   }
 
