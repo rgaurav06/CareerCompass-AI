@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -35,10 +35,6 @@ function ResumeHistory() {
   const [successMessage, setSuccessMessage] =
     useState("");
 
-  useEffect(() => {
-    loadResumeHistory();
-  }, []);
-
   const loadResumeHistory = async () => {
     setIsLoading(true);
     setErrorMessage("");
@@ -66,6 +62,15 @@ function ResumeHistory() {
       setIsLoading(false);
     }
   };
+
+  const loadInitial = useEffectEvent(() => {
+    loadResumeHistory();
+  });
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => loadInitial(), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const handleDownload = async (resumeId) => {
     setDownloadingId(resumeId);

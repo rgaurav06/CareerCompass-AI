@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -91,13 +91,6 @@ function ResumeRewrite() {
   ] = useState("");
 
 
-  useEffect(() => {
-    if (initialCareer) {
-      handleRewrite(initialCareer);
-    }
-  }, []);
-
-
   const handleRewrite = async (
     careerName = targetCareer
   ) => {
@@ -157,6 +150,15 @@ function ResumeRewrite() {
       setIsLoading(false);
     }
   };
+
+  const loadInitial = useEffectEvent(() => {
+    if (initialCareer) handleRewrite(initialCareer);
+  });
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => loadInitial(), 0);
+    return () => window.clearTimeout(timer);
+  }, [initialCareer]);
     const handleDownloadDocx = async () => {
   const cleanCareer =
     String(

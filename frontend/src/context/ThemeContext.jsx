@@ -1,11 +1,9 @@
 import {
-  createContext,
-  useContext,
   useEffect,
   useState
 } from "react";
 
-const ThemeContext = createContext(null);
+import { ThemeContext } from "./useTheme";
 
 const THEME_STORAGE_KEY =
   "careercompass-theme";
@@ -79,15 +77,3 @@ export function ThemeProvider({
   );
 }
 
-export function useTheme() {
-  const context =
-    useContext(ThemeContext);
-
-  if (!context) {
-    throw new Error(
-      "useTheme must be used inside ThemeProvider"
-    );
-  }
-
-  return context;
-}

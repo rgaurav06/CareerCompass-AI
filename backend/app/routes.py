@@ -97,7 +97,7 @@ UPLOAD_DIR = BASE_DIR / "uploads"
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-ALLOWED_EXTENSIONS = {".pdf", ".doc", ".docx"}
+ALLOWED_EXTENSIONS = {".pdf", ".docx"}
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
 
@@ -220,10 +220,12 @@ async def upload_resume(
     if file_extension not in ALLOWED_EXTENSIONS:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Only PDF, DOC and DOCX files are allowed"
+            detail="Only PDF and DOCX files are allowed"
         )
 
-    file_content = await file.read()
+    file_content = await file.read(MAX_FILE_SIZE + 1)
+    if not file_content:
+        raise HTTPException(status_code=400, detail="Empty resume")
 
     if len(file_content) > MAX_FILE_SIZE:
         raise HTTPException(

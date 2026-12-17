@@ -19,12 +19,7 @@ oauth2_scheme = OAuth2PasswordBearer(
 )
 
 
-# Keep users logged in for at least 24 hours in this
-# student project. A larger configured value is respected.
-DEFAULT_TOKEN_EXPIRE_MINUTES = max(
-    int(ACCESS_TOKEN_EXPIRE_MINUTES or 0),
-    24 * 60
-)
+DEFAULT_TOKEN_EXPIRE_MINUTES = ACCESS_TOKEN_EXPIRE_MINUTES
 
 
 def create_access_token(

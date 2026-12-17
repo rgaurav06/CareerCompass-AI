@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -47,7 +47,7 @@ function Login() {
   const navigate = useNavigate();
 
   const [email, setEmail] =
-    useState("");
+    useState(() => localStorage.getItem("careercompass-email") || "");
 
   const [password, setPassword] =
     useState("");
@@ -56,36 +56,14 @@ function Login() {
     useState(false);
 
   const [rememberMe, setRememberMe] =
-    useState(false);
+    useState(() => Boolean(email));
 
   const [isLoading, setIsLoading] =
     useState(false);
 
   const [errorMessage, setErrorMessage] =
-    useState("");
-
-
-  useEffect(() => {
-    const savedEmail = localStorage.getItem(
-      "careercompass-email"
-    );
-
-    if (savedEmail) {
-      setEmail(savedEmail);
-      setRememberMe(true);
-    }
-
-    const searchParams = new URLSearchParams(
-      window.location.search
-    );
-
-    if (searchParams.get("session") === "expired") {
-      setErrorMessage(
-        "Your login session expired. Please log in again."
-      );
-    }
-  }, []);
-
+    useState(() => new URLSearchParams(window.location.search).get("session") === "expired"
+      ? "Your login session expired. Please log in again." : "");
 
   const handleLogin = async (event) => {
     event.preventDefault();
